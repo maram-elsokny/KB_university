@@ -12,12 +12,23 @@ import {
   faHeadset,
   faQuestion,
 } from "@fortawesome/free-solid-svg-icons";
+import {
+ 
+  faFaceFrown as sadIcon,
+  faFaceLaughBeam as happyIcon,
+  faFaceMeh as neutralIcon,
+
+} from "@fortawesome/free-regular-svg-icons";
+
 import RelatedQuestion from "../components/RelatedQuestion";
 import CTA from "../components/CTA";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const DocumentPage = () => {
   const { id } = useParams();
+
+  const [rating, setRating] = useState<"happy" | "neutral" | "sad">();
+
   // نلقوا السؤال اللي يطابق الـ id
   const data = questionData.find((item) => item.id === id);
 
@@ -89,22 +100,28 @@ const DocumentPage = () => {
                     <div className="flex justify-around items-center gap-5 pb-2">
                       <FontAwesomeIcon
                         size="2xl"
-                        icon={faFaceLaughBeam}
-                        className="text-red-600"
+                        icon={rating === "happy" ? faFaceLaughBeam:happyIcon}
+                        className={`text-green-600 cursor-pointer ${
+                          rating === "happy" ? "scale-150" : ""
+                        }`}
+                        onClick={() => setRating("happy")}
                       />
-                      {/* <FontAwesomeIcon size="2xl" icon={faFaceLaughBeamRegular} className="text-red-600"  /> */}
                       <FontAwesomeIcon
                         size="2xl"
-                        icon={faFaceMeh}
-                        className="text-yellow-600"
+                        icon={rating === 'neutral'?faFaceMeh:neutralIcon}
+                        className={`text-yellow-600 cursor-pointer ${
+                          rating === "neutral" ? "scale-150" : ""
+                        }`}
+                        onClick={() => setRating("neutral")}
                       />
-                      {/* <FontAwesomeIcon size="2xl" icon={faFaceMehRegular}  className="text-yellow-600" /> */}
                       <FontAwesomeIcon
                         size="2xl"
-                        icon={faFaceFrown}
-                        className="text-green-700"
+                        icon={rating ==='sad'?faFaceFrown:sadIcon}
+                        className={`text-gray-400 cursor-pointer ${
+                          rating === "sad" ? "scale-150 " : ""
+                        }`}
+                        onClick={() => setRating("sad")}
                       />
-                      {/* <FontAwesomeIcon size="2xl" icon={faFaceFrownRegular} className="text-green-700" /> */}
                     </div>
                   </div>
                 </div>
