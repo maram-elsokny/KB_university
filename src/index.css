@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme{
+  /* primaty */
+--color-primary-50: #eff9ff;
+--color-primary-100: #dbf0fe;
+--color-primary-200: #bfe7fe;
+--color-primary-300: #93d9fd;
+--color-primary-400: #60c2fa;
+--color-primary-500: #3ba5f6;
+--color-primary-600: #2588eb;
+--color-primary-700: #1d71d8;
+--color-primary-800: #1e5baf;
+--color-primary-900: #1e4e8a;
+--color-primary-950: #142a49;
+
+/* secondry  */
+--color-secondry-50: #faf7f2;
+--color-secondry-100: #f3eee1;
+--color-secondry-200: #e6dcc4;
+--color-secondry-300: #d5c39c;
+--color-secondry-400: #c3a574;
+--color-secondry-500: #b78f58;
+--color-secondry-600: #a97c4d;
+--color-secondry-700: #8d6441;
+--color-secondry-800: #72523a;
+--color-secondry-900: #5d4331;
+--color-secondry-950: #312219;
+
+
+}
+
+@font-face {
+  font-family: 'Sarmady-Regular';
+  src: url('/Sarmady-Regular.otf') format('truetype');
+  font-weight: lighter;
+  font-style:  normal;
+}
+
+body {
+  font-family: 'Sarmady' ;
+}
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
