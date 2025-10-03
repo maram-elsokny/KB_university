@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { questionData } from "../data/questionData";
+// import { questionData } from "../data/questionData";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCaretLeft,
@@ -13,28 +13,35 @@ import {
   faQuestion,
 } from "@fortawesome/free-solid-svg-icons";
 import {
- 
   faFaceFrown as sadIcon,
   faFaceLaughBeam as happyIcon,
   faFaceMeh as neutralIcon,
-
 } from "@fortawesome/free-regular-svg-icons";
 
 import RelatedQuestion from "../components/RelatedQuestion";
 import CTA from "../components/CTA";
 import { useEffect, useState } from "react";
+// import getQandA from '../api/repositories/index'
+import { useQandAQuery } from "../api/queries/index";
+import type QandAItem from '../types/index'
 
 const DocumentPage = () => {
   const { id } = useParams();
 
   const [rating, setRating] = useState<"happy" | "neutral" | "sad">();
+  const { data: QandA,isLoading } = useQandAQuery();
 
   // نلقوا السؤال اللي يطابق الـ id
-  const data = questionData.find((item) => item.id === id);
+  const data = QandA?.find(
+    (item: QandAItem) => item.id === id
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0); // ترجع الصفحة للأعلى
-  }, []);
+    if (QandA) {
+      console.log("QandA data:", QandA);
+    }
+  }, [QandA]);
 
   return (
     <div>
@@ -46,10 +53,34 @@ const DocumentPage = () => {
             dir="rtl"
             className="flex flex-col w-[75%]  justify-start items-start gap-5 px-7 text-right"
           >
-            {data ? (
-              <div className="flex flex-col items-start mt-10">
-                {/* question title */}
+             {isLoading ? (
+              // 🔹 Skeleton Loading
+              <div className="flex flex-col items-start mt-10 animate-pulse w-full" data-testid="skeletons">
+                {/* question skeleton */}
                 <div className="w-full flex flex-row items-center my-10 gap-5">
+                  <div className="h-12 w-12 bg-gray-300 rounded-full"></div>
+                  <div className="h-10 w-2/3 bg-gray-300 rounded"></div>
+                </div>
+
+                {/* answer skeleton */}
+                <div className="space-y-4 w-full">
+                  <div className="h-6 bg-gray-300 rounded w-5/6"></div>
+                  <div className="h-6 bg-gray-300 rounded w-4/6"></div>
+                  <div className="h-6 bg-gray-300 rounded w-3/6"></div>
+                </div>
+
+                {/* note skeleton */}
+                <div className="w-full bg-gray-200 rounded-lg p-5 mt-10 space-y-3">
+                  <div className="h-6 w-1/3 bg-gray-300 rounded"></div>
+                  <div className="h-4 w-2/3 bg-gray-300 rounded"></div>
+                  <div className="h-4 w-1/2 bg-gray-300 rounded"></div>
+                </div>
+              </div>
+            ) :data ? (
+              <div className="flex flex-col items-start mt-10">
+                
+                {/* question title */}
+                  <div className="w-full flex flex-row items-center my-10 gap-5">
                   <div className="border-4 border-secondry-300 p-1 rounded-full">
                     <FontAwesomeIcon
                       icon={faQuestion}
@@ -62,14 +93,16 @@ const DocumentPage = () => {
 
                 {/* answer */}
                 <h2 className="text-2xl">
-                  {data.beforeAnswer.split("\n").map((before, index) => (
-                    <p key={index} className="text-3xl text-primary-950 mb-5">
-                      {before}
-                    </p>
-                  ))}
+                  {data.beforeAnswer
+                    .split("\n")
+                    .map((before: string, index: number) => (
+                      <p key={index} className="text-3xl text-primary-950 mb-5">
+                        {before}
+                      </p>
+                    ))}
                 </h2>
                 <ul className="list-decimal pr-6 my-8 space-y-2">
-                  {data.steps.split("\n").map((step, index) => (
+                  {data.steps.split("\n").map((step: string, index: number) => (
                     <li key={index} className="text-2xl text-primary-950">
                       {step}
                     </li>
@@ -86,12 +119,13 @@ const DocumentPage = () => {
                     />
                     <h2 className="text-primary-950 text-3xl">ملاحظة</h2>
                   </div>
-                  {data.note.split("\n").map((notes, index) => (
+                  {data.note.split("\n").map((notes: string, index: number) => (
                     <p key={index} className="text-xl text-primary-950 mb-2">
                       {notes}
                     </p>
                   ))}
                 </div>
+                
 
                 {/* rating section */}
                 <div className="w-full flex justify-end items-center">
@@ -99,16 +133,18 @@ const DocumentPage = () => {
                     <span className="text-2xl">تقييمك للإجابة !</span>
                     <div className="flex justify-around items-center gap-5 pb-2">
                       <FontAwesomeIcon
+                        data-testid="happy-icon"
                         size="2xl"
-                        icon={rating === "happy" ? faFaceLaughBeam:happyIcon}
+                        icon={rating === "happy" ? faFaceLaughBeam : happyIcon}
                         className={`text-green-600 cursor-pointer ${
                           rating === "happy" ? "scale-150" : ""
                         }`}
                         onClick={() => setRating("happy")}
                       />
                       <FontAwesomeIcon
+                        data-testid="natural-icon"
                         size="2xl"
-                        icon={rating === 'neutral'?faFaceMeh:neutralIcon}
+                        icon={rating === "neutral" ? faFaceMeh : neutralIcon}
                         className={`text-yellow-600 cursor-pointer ${
                           rating === "neutral" ? "scale-150" : ""
                         }`}
@@ -116,7 +152,8 @@ const DocumentPage = () => {
                       />
                       <FontAwesomeIcon
                         size="2xl"
-                        icon={rating ==='sad'?faFaceFrown:sadIcon}
+                        data-testid="sad-icon"
+                        icon={rating === "sad" ? faFaceFrown : sadIcon}
                         className={`text-gray-400 cursor-pointer ${
                           rating === "sad" ? "scale-150 " : ""
                         }`}
@@ -145,15 +182,13 @@ const DocumentPage = () => {
               dir="rtl"
               className="flex flex-col w-full justify-start items-start px-5"
             >
-              {questionData
-                .filter((q) => q.id != id)
-                .map((item) => (
-                  <RelatedQuestion
-                    key={item.id}
-                    id={item.id}
-                    question={item.question}
-                  />
-                ))}
+              {QandA?.filter((q:QandAItem) => q.id !== id).map((item) => (
+                <RelatedQuestion
+                  key={item.id}
+                  id={item.id}
+                  question={item.question}
+                />
+              ))}
             </div>
           </div>
         </div>

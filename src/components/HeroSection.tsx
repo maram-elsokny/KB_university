@@ -3,14 +3,15 @@ import SearchBar from "./searchBar";
 interface Props {
   searchValue: string;
   setSearchValue: (value: string) => void;
+
 }
 
 
-const HeroSection = ({ searchValue, setSearchValue }: Props) => {
+const HeroSection = ({ searchValue, setSearchValue, }: Props) => {
   return (
     <section
       className="relative bg-cover bg-center h-[500px] w-full flex items-center justify-center" 
-      style={{ backgroundImage: "url('/grid1.jpg')" }}
+      style={{ backgroundImage: "url('/grid1.jpg')", }}
     >
       {/* Overlay نصف شفاف */}
       <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-75"></div>
